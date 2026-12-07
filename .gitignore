@@ -1,4 +1,10 @@
 node_modules/
 .DS_Store
 dist/
+.next/
 .env
+*.sqlite
+.vite/
+.angular/
+.next/
+*.sqlite
