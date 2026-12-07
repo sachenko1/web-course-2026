@@ -8,3 +8,8 @@ dist/
 .angular/
 .next/
 *.sqlite
+
+.vite/
+.angular/
+.next/
+*.sqlite
