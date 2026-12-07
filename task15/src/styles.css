@@ -1,0 +1,60 @@
+:root {
+  --bg-main: #050811;
+  --card-bg: rgba(13, 20, 38, 0.78);
+  --card-border: rgba(96, 165, 250, 0.22);
+  --surface-bg: rgba(8, 13, 27, 0.78);
+  --item-bg: rgba(18, 29, 56, 0.55);
+  --item-hover: rgba(25, 40, 76, 0.8);
+  --item-border: rgba(96, 165, 250, 0.16);
+  --accent-blue: #3b82f6;
+  --accent-cyan: #06b6d4;
+  --btn-gradient: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  --btn-hover: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --danger-color: #f87171;
+  --danger-bg: rgba(239, 68, 68, 0.14);
+  --radius-xl: 16px;
+  --radius-lg: 10px;
+  --radius-md: 8px;
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition: all 0.25s var(--ease-spring);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.no-copy {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.no-copy input {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-main);
+  background-image: radial-gradient(rgba(59, 130, 246, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 28px 16px;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+app-root {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}

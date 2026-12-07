@@ -1,0 +1,121 @@
+<div class="ambient-glow glow-1"></div>
+<div class="ambient-glow glow-2"></div>
+
+<main class="todo-app">
+  <div class="progress-track">
+    <div class="progress-fill" [style.width.%]="stats.percent"></div>
+  </div>
+
+  <header class="app-header">
+    <h1 class="app-title">Мои задачи</h1>
+    <p class="app-subtitle">Организуйте рабочий процесс эффективно и без суеты</p>
+  </header>
+
+  <section class="todo-input-section">
+    <form class="todo-form" (ngSubmit)="addTask()">
+      <div class="input-wrapper">
+        <div class="input-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+          </svg>
+        </div>
+        <input
+          type="text"
+          id="todo-input"
+          name="taskText"
+          [(ngModel)]="newTaskText"
+          (ngModelChange)="clearError()"
+          [class.input-error]="errorMessage"
+          placeholder="Что запланировано на сегодня?"
+          autocomplete="off"
+          aria-label="Новая задача"
+        >
+        <button type="submit" class="btn btn-primary">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Добавить</span>
+        </button>
+      </div>
+      <div class="validation-msg" *ngIf="errorMessage" role="alert">
+        <svg class="warning-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <span>{{ errorMessage }}</span>
+      </div>
+    </form>
+  </section>
+
+  <section class="todo-controls">
+    <nav class="filter-group" aria-label="Фильтры">
+      <button
+        *ngFor="let f of filters"
+        type="button"
+        class="filter-btn"
+        [class.active]="currentFilter === f.id"
+        (click)="setFilter(f.id)"
+      >
+        {{ f.label }}
+      </button>
+    </nav>
+
+    <div class="todo-counter" aria-live="polite">
+      <span class="stat-pill">Всего: <strong>{{ stats.total }}</strong></span>
+      <span class="stat-pill">Осталось: <strong>{{ stats.remaining }}</strong></span>
+      <span class="stat-pill accent">Готово: <strong>{{ stats.completed }}</strong></span>
+    </div>
+  </section>
+
+  <section class="todo-list-container">
+    <ul class="todo-list" *ngIf="visibleTodos.length > 0" aria-label="Список задач">
+      <li class="todo-item" *ngFor="let todo of visibleTodos" [class.completed]="todo.completed">
+        <div class="todo-content">
+          <label class="custom-checkbox-wrapper" title="Отметить как выполненное">
+            <input
+              type="checkbox"
+              [checked]="todo.completed"
+              (change)="toggleTask(todo.id)"
+            >
+            <div class="checkbox-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+          </label>
+          <span class="todo-text">{{ todo.text }}</span>
+        </div>
+        <button
+          type="button"
+          class="delete-btn"
+          title="Удалить задачу"
+          (click)="deleteTask(todo.id)"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            <line x1="10" y1="11" x2="10" y2="17"></line>
+            <line x1="14" y1="11" x2="14" y2="17"></line>
+          </svg>
+        </button>
+      </li>
+    </ul>
+
+    <div class="empty-state" *ngIf="visibleTodos.length === 0">
+      <div class="empty-graphic-wrapper">
+        <svg class="empty-vector" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="12" y="10" width="40" height="46" rx="4" stroke-opacity="0.85" />
+          <line x1="20" y1="22" x2="44" y2="22" stroke-opacity="0.5" />
+          <line x1="20" y1="30" x2="36" y2="30" stroke-opacity="0.5" />
+          <circle cx="22" cy="40" r="2.5" fill="currentColor" fill-opacity="0.4" />
+          <line x1="28" y1="40" x2="42" y2="40" stroke-opacity="0.5" />
+        </svg>
+      </div>
+      <p class="empty-text">{{ stats.total > 0 ? 'В этой категории задач нет' : 'Список пока пуст' }}</p>
+      <span class="empty-subtext">{{ stats.total > 0 ? 'Попробуйте выбрать другой фильтр' : 'Добавьте новую цель или задачу с помощью формы выше' }}</span>
+    </div>
+  </section>
+</main>
